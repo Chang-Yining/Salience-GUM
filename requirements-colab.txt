@@ -1,0 +1,7 @@
+# Colab Pro already ships with CUDA-enabled PyTorch, numpy, pandas, scipy, matplotlib, and tqdm.
+# Keep torch unpinned here so pip does not overwrite Colab's prebuilt CUDA wheel.
+transformers>=4.46.0
+accelerate>=0.34.0
+huggingface_hub>=0.25.0
+pyarrow>=15.0.0
+statsmodels>=0.14.0

@@ -1,0 +1,22 @@
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# Raw pickles (large); keep data/processed/*.parquet (~1.75 MB) tracked for zero-upload Colab runs
+data/exp2/
+data/exp3/
+
+# Experiment outputs, plots, and logs (synced via Google Drive on Colab)
+results/
+figures/
+logs/
+
+# Editor / notebook scratch
+.vscode/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
