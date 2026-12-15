@@ -43,8 +43,9 @@ if __name__ == "__main__":
         merged = merged.head(args.limit)
 
     if args.prefix_mode in ("case", "aligned", "topic", "eos"):
-        assert args.exp == "exp3", "in-text forms exist only for exp3 (aligned_prefix.py builds them)"
-        forms = pd.read_parquet("data/processed/exp3_forms.parquet", columns=["doc_id", "entity_idx", "form"])
+        forms_path = Path(f"data/processed/{args.exp}_forms.parquet")
+        assert forms_path.exists(), f"missing {forms_path} (build in-text forms first)"
+        forms = pd.read_parquet(forms_path, columns=["doc_id", "entity_idx", "form"])
         merged = merged.merge(forms, on=["doc_id", "entity_idx"], how="left", validate="many_to_one")
         assert merged["form"].notna().all()
     word = merged["form"] if args.prefix_mode in ("case", "aligned", "topic", "eos") else merged["prefix"]
